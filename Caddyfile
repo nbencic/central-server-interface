@@ -1,0 +1,9 @@
+{$DOMAIN:localhost} {
+  tls internal
+
+  encode zstd gzip
+
+  @ws path /ws
+  reverse_proxy @ws interface:32000
+  reverse_proxy interface:32000
+}

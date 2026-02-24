@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  interface:
+    build: .
+    environment:
+      LISTEN_ADDR: ":32000"
+      DEBUG: "true"
+      # If central-server-digest postgres is in another compose on same host, set this
+      # to host.docker.internal and ensure extra_hosts below is present on Linux.
+      POSTGRES_URL: "postgres://postgres:postgres@host.docker.internal:5432/central?sslmode=disable"
+    expose:
+      - "32000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  caddy:
+    image: caddy:2.8-alpine
+    depends_on:
+      - interface
+    environment:
+      DOMAIN: "${DOMAIN:-localhost}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  caddy_data:
+  caddy_config:

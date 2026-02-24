@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network Propagation Interface</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="stack">
+    <section class="hero-map">
+      <header class="topbar">
+        <h1>Propagation Mesh</h1>
+        <p>Live sensor topology and route estimates</p>
+      </header>
+      <div id="mapHint" class="map-hint" role="status" aria-live="polite">
+        Hold Ctrl/Cmd + scroll to zoom map
+      </div>
+      <main id="map" aria-label="sensor map"></main>
+    </section>
+    <section class="panel">
+      <div id="summary" class="summary"></div>
+      <div class="controls">
+        <div class="control">
+          <label for="speedRange">Packet Flow Speed</label>
+          <div class="control-row">
+            <input id="speedRange" type="range" min="0.4" max="2.4" step="0.1" value="1.0" />
+            <span id="speedValue">1.0x</span>
+          </div>
+        </div>
+        <div class="control">
+          <label for="latencyFilter">Only Show Links Above</label>
+          <div class="control-row">
+            <input id="latencyFilter" type="range" min="0" max="300" step="5" value="0" />
+            <span id="latencyValue">0 ms</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <h2>Live Link Ping</h2>
+        <div id="pingList" class="ping-list"></div>
+      </div>
+      <div class="grid">
+        <div class="chart-wrap">
+          <h2>Intra-region Median/Jitter</h2>
+          <div id="jitterChart" class="chart"></div>
+        </div>
+        <div class="chart-wrap">
+          <h2>Top Link Latency</h2>
+          <div id="latencyChart" class="chart"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
